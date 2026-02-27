@@ -1,130 +1,137 @@
 "use client"
 
-import {
-  Shield,
-  ShieldAlert,
-  ShieldCheck,
-  KeyRound,
-  QrCode,
-  Eye,
-  FileWarning,
-  UserX,
-} from "lucide-react"
+import { ShieldCheck, AlertTriangle, Lock, QrCode } from "lucide-react"
 
 const vulnerabilities = [
   {
-    type: "TOCTOU Attack",
-    mechanism: "Side-stepping Signal guarantees via time-of-check issues",
-    impact: "Total loss of message confidentiality",
-    icon: ShieldAlert,
+    title: "Message Interception",
+    desc: "Unencrypted broadcasts expose sensitive coordination data to hostile listeners.",
   },
   {
-    type: "User Tracking",
-    mechanism: "Exposure of Bluetooth MAC addresses/identifiers",
-    impact: "Social graph production by state actors",
-    icon: Eye,
+    title: "Impersonation",
+    desc: "Lack of authentication enables malicious fake rescue alerts.",
   },
   {
-    type: "Zip Bombs",
-    mechanism: "Maliciously compressed packets (Decompression Bombs)",
-    impact: "Network-wide denial of service (DoS)",
-    icon: FileWarning,
+    title: "Traffic Analysis",
+    desc: "State actors can reconstruct social graphs from metadata.",
   },
   {
-    type: "Impersonation",
-    mechanism: "Lack of authentication in broadcast channels",
-    impact: "Spread of misinformation / fake rescue alerts",
-    icon: UserX,
+    title: "Denial of Service",
+    desc: "Malicious packet flooding can disrupt mesh communication.",
   },
 ]
 
 const protections = [
   {
     title: "End-to-End Encryption",
-    desc: "Double Ratchet Algorithm (Signal Protocol) for private 1:1 messages with forward secrecy and self-healing properties.",
-    icon: KeyRound,
+    desc: "Signal-based Double Ratchet ensures forward secrecy.",
+    icon: Lock,
   },
   {
     title: "Noise Protocol Framework",
-    desc: "Secure handshakes and transport encryption across BLE and Wi-Fi Direct links.",
-    icon: Shield,
+    desc: "Secure transport encryption across BLE & Wi-Fi Direct.",
+    icon: ShieldCheck,
   },
   {
     title: "QR Code Handshakes",
-    desc: "Local physical verification for contact exchange. Man-in-the-middle attacks become physically impossible.",
+    desc: "Physical verification eliminates MITM attacks.",
     icon: QrCode,
   },
   {
     title: "Anonymity by Default",
-    desc: "No phone numbers or real-world identifiers. Users identified by transient cryptographic public keys that rotate periodically.",
+    desc: "No phone numbers. Rotating public keys protect identity.",
     icon: ShieldCheck,
   },
 ]
 
 export function SecuritySection() {
   return (
-    <section id="security" className="relative py-24 lg:py-32">
+    <section id="security" className="relative py-28 overflow-hidden">
+
+      {/* Background glow */}
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-red-500/5 via-transparent to-primary/5" />
+
       <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-16 text-center">
+
+        {/* Heading */}
+        <div className="mb-20 text-center">
           <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary font-mono">
-            Privacy-First Architecture
+            Cryptographic Hardening
           </p>
-          <h2 className="mb-4 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            Hardening the Resilient Root
+
+          <h2 className="mb-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+            Attack Surface vs Defense Layer
           </h2>
-          <p className="mx-auto max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Security is not a secondary feature — it is a prerequisite for
-            trust. Root-Net learns from the catastrophic failures of Bridgefy
-            and implements defense-in-depth.
+
+          <p className="mx-auto max-w-2xl text-muted-foreground sm:text-lg">
+            Every threat vector is countered with layered, modern cryptographic safeguards.
           </p>
         </div>
 
-        {/* Vulnerability landscape */}
-        <div className="mb-16">
-          <h3 className="mb-6 text-lg font-semibold text-foreground">
-            Vulnerability Landscape: Lessons from Bridgefy
+        {/* Threats */}
+        <div className="mb-20">
+          <h3 className="mb-8 text-lg font-semibold text-destructive">
+            Threat Landscape
           </h3>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {vulnerabilities.map((vuln) => (
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {vulnerabilities.map((item) => (
               <div
-                key={vuln.type}
-                className="flex gap-4 rounded-xl border border-destructive/20 bg-destructive/5 p-5"
+                key={item.title}
+                className="group relative overflow-hidden rounded-2xl border border-destructive/30 bg-destructive/5 p-8 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-red-500/30 cursor-pointer"
               >
-                <vuln.icon className="mt-0.5 h-5 w-5 shrink-0 text-destructive" />
-                <div>
-                  <p className="text-sm font-semibold text-foreground">{vuln.type}</p>
-                  <p className="mt-1 text-xs text-muted-foreground">{vuln.mechanism}</p>
-                  <p className="mt-2 text-xs font-medium text-destructive">
-                    Impact: {vuln.impact}
-                  </p>
+
+                {/* Red glow strip */}
+                <div className="absolute left-0 top-0 h-full w-1 bg-destructive opacity-0 transition-all duration-500 group-hover:opacity-100" />
+
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-destructive/10 border border-destructive/30 transition-all duration-300 group-hover:rotate-6 group-hover:scale-110">
+                  <AlertTriangle className="h-6 w-6 text-destructive" />
                 </div>
+
+                <h4 className="mb-3 font-semibold text-foreground group-hover:text-destructive transition-colors duration-300">
+                  {item.title}
+                </h4>
+
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Root-Net protections */}
+        {/* Protections */}
         <div>
-          <h3 className="mb-6 text-lg font-semibold text-foreground">
-            Root-Net Cryptographic Hardening
+          <h3 className="mb-8 text-lg font-semibold text-primary">
+            Defensive Architecture
           </h3>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {protections.map((prot) => (
+
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {protections.map((item) => (
               <div
-                key={prot.title}
-                className="flex gap-4 rounded-xl border border-primary/20 bg-primary/5 p-5"
+                key={item.title}
+                className="group relative overflow-hidden rounded-2xl border border-primary/30 bg-primary/5 p-8 transition-all duration-500 hover:-translate-y-3 hover:shadow-2xl hover:shadow-primary/30 cursor-pointer"
               >
-                <prot.icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                <div>
-                  <p className="text-sm font-semibold text-foreground">{prot.title}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    {prot.desc}
-                  </p>
+
+                {/* Green glow strip */}
+                <div className="absolute left-0 top-0 h-full w-1 bg-primary opacity-0 transition-all duration-500 group-hover:opacity-100" />
+
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary border border-border transition-all duration-300 group-hover:rotate-6 group-hover:scale-110">
+                  <item.icon className="h-6 w-6 text-primary" />
                 </div>
+
+                <h4 className="mb-3 font-semibold text-foreground group-hover:text-primary transition-colors duration-300">
+                  {item.title}
+                </h4>
+
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  {item.desc}
+                </p>
               </div>
             ))}
           </div>
         </div>
+
       </div>
     </section>
   )
