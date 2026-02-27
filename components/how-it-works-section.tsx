@@ -7,97 +7,120 @@ const steps = [
     icon: Smartphone,
     step: "01",
     title: "Device Discovery",
-    desc: "Every smartphone becomes a node. BLE constantly scans for nearby peers, building a dynamic mesh topology in real time.",
-    detail: "Bluetooth Low Energy acts as the persistent heartbeat, exchanging routing tables and small text packets with minimal power consumption.",
+    desc: "Every smartphone becomes a mesh node. BLE continuously scans for nearby peers and exchanges routing metadata.",
+    detail:
+      "Bluetooth Low Energy acts as the persistent heartbeat layer, maintaining topology awareness with minimal power consumption.",
   },
   {
     icon: Waves,
     step: "02",
     title: "Store-Carry-Forward",
-    desc: "Messages are stored locally and forwarded hop-by-hop. No continuous end-to-end path required.",
-    detail: "Using Delay-Tolerant Networking (DTN), Root-Net assumes connectivity may never exist simultaneously. Packets survive the journey through multiple relay nodes.",
+    desc: "Messages are stored locally and forwarded hop-by-hop.",
+    detail:
+      "Delay-Tolerant Networking (DTN) assumes intermittent connectivity. Packets survive across relay devices without requiring a live end-to-end path.",
   },
   {
     icon: Share2,
     step: "03",
-    title: "Intelligent Routing",
-    desc: "PRoPHET algorithm predicts optimal routes using encounter history and transitivity metrics.",
-    detail: "Delivery predictability P(a,b) increases with encounters and decays over time, enabling efficient multi-hop message delivery across the mesh.",
+    title: "Predictive Routing",
+    desc: "PRoPHET routing selects optimal relay paths using encounter history.",
+    detail:
+      "Delivery predictability increases with node encounters and decays over time, enabling intelligent probabilistic routing across the mesh.",
   },
   {
     icon: Satellite,
     step: "04",
     title: "Bridge to Grid",
-    desc: "When a node reaches cellular or satellite connectivity, queued messages burst through to the outside world.",
-    detail: "The communication loop closes: from a trapped victim's phone to a volunteer, and eventually to a device with a surviving satellite or cellular link.",
+    desc: "When connectivity is restored, messages burst outward.",
+    detail:
+      "A node reaching cellular or satellite connectivity flushes queued packets to the wider internet, closing the rescue loop.",
   },
 ]
 
 export function HowItWorksSection() {
   return (
-    <section id="how-it-works" className="relative py-24 lg:py-32">
-      <div className="mx-auto max-w-7xl px-6">
-        <div className="mb-16 text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary font-mono">
-            Architecture
+    <section
+      id="how-it-works"
+      className="relative py-28 bg-black overflow-hidden"
+    >
+      {/* Subtle grid overlay */}
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px]" />
+
+      <div className="relative mx-auto max-w-7xl px-6">
+
+        {/* Header */}
+        <div className="mb-20 text-center">
+          <p className="mb-3 text-xs uppercase tracking-widest text-primary font-mono">
+            Protocol Flow
           </p>
-          <h2 className="mb-4 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
-            How Root-Net Works
+          <h2 className="mb-4 text-4xl font-bold tracking-tight sm:text-5xl">
+            How Root-Net Operates
           </h2>
-          <p className="mx-auto max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            A packet-level resilient architecture that transforms passive
-            endpoints into active communication relays.
+          <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+            A packet-level architecture transforming passive smartphones
+            into resilient communication relays.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {/* Steps Grid */}
+        <div className="grid gap-10 lg:grid-cols-2">
+
           {steps.map((step, i) => (
             <div
               key={step.step}
-              className="group relative overflow-hidden rounded-xl border border-border bg-card p-6 transition-all hover:border-primary/30 lg:p-8"
+              className="group relative overflow-hidden rounded-2xl border border-border bg-black/60 p-8 backdrop-blur-xl transition-all duration-500 hover:-translate-y-3 hover:border-primary hover:shadow-[0_0_45px_rgba(74,222,128,0.2)]"
             >
-              <div className="mb-4 flex items-start justify-between">
-                <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 border border-primary/20">
-                  <step.icon className="h-6 w-6 text-primary" />
+              {/* Left accent activation bar */}
+              <div className="absolute left-0 top-0 h-full w-1 bg-primary opacity-0 transition-all duration-500 group-hover:opacity-100" />
+
+              <div className="mb-6 flex items-start justify-between">
+                <div className="flex h-14 w-14 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 backdrop-blur-md transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3">
+                  <step.icon className="h-7 w-7 text-primary" />
                 </div>
-                <span className="text-sm font-bold text-primary/40 font-mono">
+
+                <span className="text-sm font-mono font-bold text-primary/40">
                   {step.step}
                 </span>
               </div>
 
-              <h3 className="mb-2 text-xl font-bold text-foreground">{step.title}</h3>
-              <p className="mb-4 text-sm leading-relaxed text-muted-foreground">
+              <h3 className="mb-3 text-xl font-bold text-foreground">
+                {step.title}
+              </h3>
+
+              <p className="mb-5 text-sm text-muted-foreground leading-relaxed">
                 {step.desc}
               </p>
 
-              <div className="rounded-lg bg-secondary/50 border border-border/50 px-4 py-3">
-                <p className="text-xs leading-relaxed text-muted-foreground font-mono">
-                  {step.detail}
-                </p>
+              {/* Terminal detail block */}
+              <div className="rounded-xl border border-border bg-black/40 px-5 py-4 font-mono text-xs tracking-wide text-muted-foreground transition-all duration-300 group-hover:bg-primary/5">
+                {step.detail}
               </div>
 
+              {/* Arrow indicator for desktop flow */}
               {i < steps.length - 1 && (
-                <div className="absolute -bottom-3 left-1/2 hidden -translate-x-1/2 lg:block">
+                <div className="absolute -bottom-4 left-1/2 hidden -translate-x-1/2 lg:block">
                   <ArrowRight className="h-4 w-4 rotate-90 text-primary/30" />
                 </div>
               )}
             </div>
           ))}
+
         </div>
 
-        {/* Visual flow indicator */}
-        <div className="mt-12 flex items-center justify-center gap-3">
+        {/* Flow visualization */}
+        <div className="mt-20 flex items-center justify-center gap-4">
           {steps.map((step, i) => (
-            <div key={step.step} className="flex items-center gap-3">
-              <div className="flex h-8 w-8 items-center justify-center rounded-full border border-primary/30 bg-primary/10">
-                <step.icon className="h-4 w-4 text-primary" />
+            <div key={step.step} className="flex items-center gap-4">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/40 bg-primary/10 backdrop-blur-md">
+                <step.icon className="h-5 w-5 text-primary" />
               </div>
               {i < steps.length - 1 && (
-                <div className="hidden h-px w-12 bg-primary/20 sm:block" />
+                <div className="hidden h-px w-16 bg-primary/30 sm:block" />
               )}
             </div>
           ))}
         </div>
+
       </div>
     </section>
   )

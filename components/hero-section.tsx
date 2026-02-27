@@ -7,15 +7,17 @@ const GITHUB_URL = "https://github.com/PraneethManthri/Root-Net"
 
 export function HeroSection() {
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20">
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden pt-20 bg-black">
       <MeshCanvas />
 
-      {/* Overlay gradient */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,var(--background)_70%)]" />
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-40 bg-[linear-gradient(to_top,var(--background),transparent)]" />
+      {/* Grid Overlay */}
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px]" />
+
+      {/* Gradient Fade */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(74,222,128,0.08),transparent_60%)]" />
 
       <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-1.5">
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 backdrop-blur-md">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
@@ -25,74 +27,63 @@ export function HeroSection() {
           </span>
         </div>
 
-        <h1 className="mb-6 text-balance text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+        <h1 className="mb-6 text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
           When Towers Fall,{" "}
-          <span className="text-primary">People Stay Connected</span>
+          <span className="bg-gradient-to-r from-primary via-green-400 to-emerald-500 bg-clip-text text-transparent">
+            People Stay Connected
+          </span>
         </h1>
 
-        <p className="mx-auto mb-10 max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Root-Net transforms every smartphone into a resilient communication
-          node. Using BLE and Wi-Fi Direct, it creates an ad-hoc mesh network
-          that enables SOS messaging, GPS coordination, and voice relay when
-          every cell tower in a 50-mile radius is offline.
+        <p className="mx-auto mb-10 max-w-2xl text-lg text-muted-foreground">
+          Root-Net transforms every smartphone into a resilient communication node.
+          BLE + Wi-Fi Direct form an adaptive, encrypted, delay-tolerant mesh
+          when infrastructure collapses.
         </p>
 
-        <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
           <a
             href="#how-it-works"
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+            className="rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground transition-all hover:shadow-[0_0_30px_rgba(74,222,128,0.4)]"
           >
-            <Radio className="h-4 w-4" />
-            Explore the Architecture
+            Explore Architecture
           </a>
           <a
             href={GITHUB_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-border bg-secondary px-6 py-3 text-sm font-medium text-secondary-foreground transition-colors hover:bg-muted"
+            className="rounded-lg border border-border px-6 py-3 transition-all hover:border-primary hover:shadow-[0_0_25px_rgba(74,222,128,0.3)]"
           >
-            <Github className="h-4 w-4" />
             View on GitHub
           </a>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {[
-            {
-              icon: Wifi,
-              label: "Zero Infrastructure",
-              desc: "No towers, no internet needed",
-            },
-            {
-              icon: Shield,
-              label: "End-to-End Encrypted",
-              desc: "Signal Protocol + Noise Framework",
-            },
-            {
-              icon: Radio,
-              label: "Store-Carry-Forward",
-              desc: "Delay-Tolerant Networking",
-            },
-          ].map((item) => (
+        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-3">
+          {[{
+            icon: Wifi,
+            label: "Zero Infrastructure",
+            desc: "No towers required"
+          },{
+            icon: Shield,
+            label: "End-to-End Encrypted",
+            desc: "Signal + Noise Protocol"
+          },{
+            icon: Radio,
+            label: "Store-Carry-Forward",
+            desc: "Delay-Tolerant Networking"
+          }].map((item) => (
             <div
               key={item.label}
-              className="flex flex-col items-center gap-2 rounded-xl border border-border/50 bg-card/50 px-4 py-5 backdrop-blur-sm"
+              className="group rounded-xl border border-border bg-card/50 p-6 backdrop-blur-lg transition-all duration-500 hover:-translate-y-2 hover:border-primary hover:shadow-[0_0_35px_rgba(74,222,128,0.25)]"
             >
-              <item.icon className="h-5 w-5 text-primary" />
-              <p className="text-sm font-semibold text-foreground">{item.label}</p>
-              <p className="text-xs text-muted-foreground">{item.desc}</p>
+              <item.icon className="mx-auto mb-3 h-6 w-6 text-primary transition-transform group-hover:scale-110" />
+              <p className="font-semibold">{item.label}</p>
+              <p className="text-sm text-muted-foreground">{item.desc}</p>
             </div>
           ))}
         </div>
 
         <div className="mt-12">
-          <a
-            href="#crisis"
-            className="inline-flex animate-bounce items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
-            aria-label="Scroll to crisis data"
-          >
-            <ArrowDown className="h-5 w-5" />
-          </a>
+          <ArrowDown className="mx-auto animate-bounce text-muted-foreground" />
         </div>
       </div>
     </section>

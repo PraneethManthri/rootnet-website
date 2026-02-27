@@ -6,78 +6,58 @@ const layers = [
   {
     icon: RadioIcon,
     role: "Responders",
-    desc: "Use ruggedized radios (e.g., Hytera DMR) as long-range gateways bridging the mesh to formal command structures.",
-    color: "text-primary",
-    bg: "bg-primary/10 border-primary/20",
+    desc: "Long-range radio gateways bridging mesh to command infrastructure."
   },
   {
     icon: Users,
     role: "Civilians",
-    desc: "Use Root-Net on standard smartphones for local neighborhood coordination, SOS broadcasting, and resource sharing.",
-    color: "text-chart-2",
-    bg: "bg-chart-2/10 border-chart-2/20",
+    desc: "Neighborhood-level SOS broadcasting and coordination."
   },
   {
     icon: Building2,
     role: "Infrastructure",
-    desc: "Surviving terrestrial nodes (IXPs) act as high-bandwidth bridges for cross-regional data relay and aid coordination.",
-    color: "text-warning",
-    bg: "bg-warning/10 border-warning/20",
+    desc: "Surviving IXPs act as high-bandwidth relays."
   },
 ]
 
 export function ImpactSection() {
   return (
-    <section className="relative py-24 lg:py-32">
+    <section className="relative py-28 bg-black">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-16 text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary font-mono">
-            Unified Communication Layer
-          </p>
-          <h2 className="mb-4 text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+          <h2 className="text-4xl font-bold tracking-tight">
             Scaling the Mesh for Real Impact
           </h2>
-          <p className="mx-auto max-w-2xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Like a game of digital telephone, the mesh network grows
-            exponentially stronger with each additional user. From 1990 to
-            2018, natural disasters affected over 5.89 billion people, costing
-            US $2.95 trillion.
+          <p className="mt-4 text-muted-foreground">
+            A unified communication layer across responders, civilians, and infrastructure.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="grid gap-8 lg:grid-cols-3">
           {layers.map((layer) => (
             <div
               key={layer.role}
-              className="rounded-xl border border-border bg-card p-6 lg:p-8"
+              className="group relative overflow-hidden rounded-2xl border border-border bg-card/60 p-8 backdrop-blur-xl transition-all duration-500 hover:-translate-y-3 hover:border-primary hover:shadow-[0_0_45px_rgba(74,222,128,0.2)]"
             >
-              <div className={`mb-5 flex h-12 w-12 items-center justify-center rounded-lg border ${layer.bg}`}>
-                <layer.icon className={`h-6 w-6 ${layer.color}`} />
-              </div>
-              <h3 className="mb-2 text-lg font-bold text-foreground">{layer.role}</h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">{layer.desc}</p>
+              <div className="absolute left-0 top-0 h-full w-1 bg-primary opacity-0 transition-all duration-500 group-hover:opacity-100" />
+
+              <layer.icon className="mb-4 h-8 w-8 text-primary transition-transform group-hover:scale-110" />
+              <h3 className="mb-2 text-xl font-bold">{layer.role}</h3>
+              <p className="text-sm text-muted-foreground">{layer.desc}</p>
             </div>
           ))}
         </div>
 
-        {/* SOS Hub Protocol callout */}
-        <div className="mt-12 rounded-xl border border-primary/20 bg-primary/5 p-6 lg:p-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <div className="max-w-2xl">
-              <h3 className="mb-2 text-lg font-bold text-foreground">
-                SOS Hub Protocol: Fair Relay Rotation
-              </h3>
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                Root-Net rotates the burden of acting as a network relay based on
-                battery charge. Even devices with 5% battery can remain connected
-                to the life-saving mesh for the full 72-hour golden period. No
-                device is left behind.
-              </p>
-            </div>
-            <div className="flex shrink-0 flex-col items-center rounded-lg border border-primary/20 bg-background px-6 py-4">
-              <span className="text-3xl font-bold text-primary font-mono">72h</span>
-              <span className="text-xs text-muted-foreground">Golden Period Coverage</span>
-            </div>
+        <div className="mt-16 rounded-2xl border border-primary/40 bg-primary/10 p-10 backdrop-blur-xl transition-all hover:shadow-[0_0_50px_rgba(74,222,128,0.25)]">
+          <h3 className="mb-3 text-xl font-bold">
+            SOS Hub Protocol: Fair Relay Rotation
+          </h3>
+          <p className="text-muted-foreground">
+            Battery-aware relay logic ensures even 5% devices remain connected
+            for the 72-hour golden survival window.
+          </p>
+          <div className="mt-6 inline-block rounded-xl border border-primary bg-black/50 px-8 py-4 font-mono text-4xl text-primary shadow-inner">
+            72h
           </div>
         </div>
       </div>
